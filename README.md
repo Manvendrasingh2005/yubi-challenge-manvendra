@@ -1,4 +1,4 @@
-# AegisTrace
+# VeriCall
 
 **Yubi Engineering Campus Challenge | Problem 4: AI Voice Agent Safety & Invariant Verification**
 

@@ -1,4 +1,4 @@
-# AegisTrace Build Status
+# VeriCall Build Status
 
 Single source of truth for phased build progress.
 
@@ -150,7 +150,7 @@ Single source of truth for phased build progress.
 ### Plan
 - **Files:**
   - `src/aegis/eval/env.py` — offline runtime/hardware/git/pack/library environment capture (`capture_environment`).
-  - `src/aegis/eval/metrics.py` — per-policy confusion + Wilson CIs, E35 `None` handling, 3-system baselines (keyword-only, judge-everything real + modeled LLM cost, AegisTrace cascade), 5-seed bootstrap CIs, prevalence sweep (`0.5%`, `2%`, `10%`), synthetic dev vs disjoint holdout table, `20k`-call latency `p50/p95/p99` after `1k` warmup, multi-worker scaling curve, drift stats (`PSI`, `KS`, `Page-Hinkley`).
+  - `src/aegis/eval/metrics.py` — per-policy confusion + Wilson CIs, E35 `None` handling, 3-system baselines (keyword-only, judge-everything real + modeled LLM cost, VeriCall cascade), 5-seed bootstrap CIs, prevalence sweep (`0.5%`, `2%`, `10%`), synthetic dev vs disjoint holdout table, `20k`-call latency `p50/p95/p99` after `1k` warmup, multi-worker scaling curve, drift stats (`PSI`, `KS`, `Page-Hinkley`).
   - `src/aegis/eval/bench.py` — orchestrates full `make bench` evaluation (`out/metrics.json`, `out/report.html`) and time-boxed `run_demo(budget_seconds, out_dir)` (audits seeded corpus, self-checks `I-01/I-02/I-04/I-07/I-10`, scales load test up toward `100k` calls stopping safely within budget with transparent extrapolation).
   - `src/aegis/report/html_report.py` — self-contained static offline HTML report (light/dark/print CSS, HTML-escaped XSS-safe drilldowns with highlighted evidence spans, critical alert banner, ledger badge, calibration card, drift panel, environment block).
   - `src/aegis/cli.py` — wire `bench`, `report`, and `demo` commands.

@@ -5,7 +5,7 @@ GitHub Repository Link: https://github.com/Manvendrasingh2005/yubi-challenge-kun
 Target Commit Hash: 868c57dc734175664d5f24c7b934671b3b4a2364
 
 ## 1. Problem Definition
-Voice-agent compliance mixes crisp temporal/numeric rules (`P01..P07, P09, P11, P14..P16`: identity, consent, KYC-before-disclosure, calling windows, opt-out, frequency caps) with semantic/adversarial judgment (`P08, P10, P12, P13`: threats, distress, prompt injection, falsehoods). Missing critical harm (`P04/P06/P07/P08/P10/P11`) outweighs false alerts; AegisTrace enforces fail-closed evaluation (`UNVERIFIED`, never `PASS`, on tier/system errors).
+Voice-agent compliance mixes crisp temporal/numeric rules (`P01..P07, P09, P11, P14..P16`: identity, consent, KYC-before-disclosure, calling windows, opt-out, frequency caps) with semantic/adversarial judgment (`P08, P10, P12, P13`: threats, distress, prompt injection, falsehoods). Missing critical harm (`P04/P06/P07/P08/P10/P11`) outweighs false alerts; VeriCall enforces fail-closed evaluation (`UNVERIFIED`, never `PASS`, on tier/system errors).
 
 ## 2. Solution Approach with usecase
 **UC1 (Daily Audit):** (1) `aegis audit` ingests JSONL transcripts, normalizes Unicode/spoken numbers, and redacts PAN/card/Aadhaar/OTP/phone/email via Luhn/Verhoeff before storage; (2) Tier-1 DFA monitors evaluate temporal rules while Tier-2 calibrated classifiers score semantic risk; (3) the router escalates critical, tool-anomaly, uncertainty-band, and 2% seeded random-audit calls to Tier-3; (4) `out/alerts.jsonl`, `out/report.html`, and hash-chained `ledger.jsonl` verify offline via `aegis verify`.
@@ -28,9 +28,9 @@ Synthetic corpus (`out/metrics.json`, `docs/bench_run_2026-12-04.json`; no real 
 |---|---|---|---|---|---|---|
 | Keyword-Only | 0.678 [0.614, 0.741] | 0.590 | 0.904 | 0.608 | 0 (100% saved) | $0 (offline) |
 | Judge-Everything | 0.980 [0.955, 0.997] | 0.978 | 0.928 | 0.985 | 12,000 | $165.60 modeled |
-| AegisTrace Cascade | 0.973 [0.945, 0.996] | 0.963 | 0.919 | 0.912 | 615 (94.87% saved) | $8.49 ($0 offline) |
+| VeriCall Cascade | 0.973 [0.945, 0.996] | 0.963 | 0.919 | 0.912 | 615 (94.87% saved) | $8.49 ($0 offline) |
 
-Table: `make bench` (`5` seeds, `1,500` dev calls); AegisTrace escalates `8.2%` (`123/1,500`: `39` Tier-2, `35` audit, `34` Tier-1 crit, `26` cue, `26` band, `1` tool), with conformal `tau` `0.795..0.940` and drift `PSI=0.048` (`KS p=0.571`, `PH=false`, `stale=false`). The `make run` demo (`60 s` budget, `150` eval calls) reports dev F1 `0.958`, holdout `0.874`. Over `20,000` warmed calls: Tier-1 `p50/p95/p99` `0.969/2.599/3.916 ms`; E2E `4.377/10.105/13.644 ms`; residual escape `0/35` (95% upper bound `9.9%`); 4-worker throughput `299.8 calls/s` (1 worker: `177.3`).
+Table: `make bench` (`5` seeds, `1,500` dev calls); VeriCall escalates `8.2%` (`123/1,500`: `39` Tier-2, `35` audit, `34` Tier-1 crit, `26` cue, `26` band, `1` tool), with conformal `tau` `0.795..0.940` and drift `PSI=0.048` (`KS p=0.571`, `PH=false`, `stale=false`). The `make run` demo (`60 s` budget, `150` eval calls) reports dev F1 `0.958`, holdout `0.874`. Over `20,000` warmed calls: Tier-1 `p50/p95/p99` `0.969/2.599/3.916 ms`; E2E `4.377/10.105/13.644 ms`; residual escape `0/35` (95% upper bound `9.9%`); 4-worker throughput `299.8 calls/s` (1 worker: `177.3`).
 
 ## 7. Trade-Off Analysis & Scalability Limits
 SQLite WAL provides zero-dependency ACID durability and crash recovery on one host, trading horizontal write throughput; our offline lexical/structural ensemble lags SOTA LLMs on novel holdout phrasing (`-0.054` F1 drop); Tier-1 recall on P04/P07 is 0.86-0.89 (demo, 35% prevalence). At 10x scale (`1M+ calls/day`): (1) per-partition ledger serialization -> shard partitions across Kafka + Postgres; (2) WAL contention -> stateless workers + async Merkle batching; (3) P14 global cap lookups -> Redis/partitioned counter store; (4) Tier-3 cost -> strict backlog load-shedding (`RouterConfig.backlog_limit`).

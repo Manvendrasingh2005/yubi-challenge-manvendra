@@ -1,4 +1,4 @@
-"""Command-line interface for AegisTrace."""
+"""Command-line interface for VeriCall."""
 
 from __future__ import annotations
 
@@ -47,17 +47,17 @@ def _add_common_flags(parser: argparse.ArgumentParser) -> None:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    """Construct the top-level argparse parser with all AegisTrace subcommands."""
+    """Construct the top-level argparse parser with all VeriCall subcommands."""
     parser = argparse.ArgumentParser(
         prog="aegis",
-        description="AegisTrace: AI Voice Agent Safety and Invariant Verification",
+        description="VeriCall: AI Voice Agent Safety and Invariant Verification",
     )
     parser.add_argument("--version", action="version", version=f"aegis {__version__}")
 
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     for name in SUBCOMMANDS:
-        sub = subparsers.add_parser(name, help=f"Run AegisTrace '{name}' command.")
+        sub = subparsers.add_parser(name, help=f"Run VeriCall '{name}' command.")
         _add_common_flags(sub)
         if name == "demo":
             sub.add_argument(

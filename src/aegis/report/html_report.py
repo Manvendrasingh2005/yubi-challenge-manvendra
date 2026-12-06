@@ -129,7 +129,7 @@ def render_html_report(
     for key, label in (
         ("keyword_only", "Baseline A: Keyword-Only"),
         ("judge_everything", "Baseline B: Judge-on-Everything"),
-        ("aegis_cascade", "Baseline C: AegisTrace Cascade"),
+        ("aegis_cascade", "Baseline C: VeriCall Cascade"),
     ):
         b = baselines.get(key, {})
         if not b:
@@ -201,7 +201,7 @@ def render_html_report(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AegisTrace Safety &amp; Invariant Audit Report</title>
+<title>VeriCall Safety &amp; Invariant Audit Report</title>
 <style>
   :root {{
     --bg: #f8fafc; --fg: #0f172a; --card: #ffffff; --border: #cbd5e1;
@@ -257,7 +257,7 @@ def render_html_report(
 <body>
 <div class="wrap">
   <header>
-    <h1>AegisTrace Audit &amp; Benchmark Report
+    <h1>VeriCall Audit &amp; Benchmark Report
       <span class="badge {badge_cls}">{badge_txt}</span>
     </h1>
     <p class="muted">{_esc(disclaimer)} | Pack Hash:
