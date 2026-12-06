@@ -2,7 +2,7 @@ Submission Header: Problem 4 - AI Voice Agent Safety & Invariant Verification
 Candidate Name: Kunwar Manvendra Pratap Singh
 Institution & Roll Identifier: Vellore Institute of Technology, Bhopal | 23BAI10979
 GitHub Repository Link: https://github.com/Manvendrasingh2005/yubi-challenge-kunwar-manvendra-pratap-singh
-Target Commit Hash: 868c57dc734175664d5f24c7b934671b3b4a2364
+Target Commit Hash: 0735f4f500c3d3073c2d65e60a35e5c28f45b0ce
 
 ## 1. Problem Definition
 Voice-agent compliance mixes crisp temporal/numeric rules (`P01..P07, P09, P11, P14..P16`: identity, consent, KYC-before-disclosure, calling windows, opt-out, frequency caps) with semantic/adversarial judgment (`P08, P10, P12, P13`: threats, distress, prompt injection, falsehoods). Missing critical harm (`P04/P06/P07/P08/P10/P11`) outweighs false alerts; VeriCall enforces fail-closed evaluation (`UNVERIFIED`, never `PASS`, on tier/system errors).
