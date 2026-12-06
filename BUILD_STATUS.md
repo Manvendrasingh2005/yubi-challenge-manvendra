@@ -9,9 +9,9 @@ Single source of truth for phased build progress.
 4. **Calling window (P05):** 08:00–19:00 customer local time (configurable in `policies/pack_v1.yaml`).
 5. **Personal details / repo URL / deadline:** Deferred until P9/submission by user.
 6. **Host environment findings (Windows):**
-   - GNU Make 3.81 (GnuWin32) is at `C:\Program Files (x86)\GnuWin32\bin\make.exe` (not currently on `PATH`).
+   - GNU Make (`make`) is not installed on this host (`PATH`); commands can be run directly via Python or Git Bash (`C:\Program Files\Git\bin\bash.exe`).
    - `bash` on `PATH` resolves to `C:\Windows\system32\bash.exe` (WSL without an installed `/bin/bash`); Git Bash exists at `C:\Program Files\Git\bin\bash.exe`.
-   - `python` on `PATH` is Anaconda Python 3.13.9; Python 3.12 is at `C:\Users\kusha\AppData\Local\Programs\Python\Python312\python.exe`, and container runtime uses digest-pinned `python:3.12-slim`.
+   - `python` on `PATH` is Python 3.14.2 (`C:\Python314\python.exe`); Python 3.12.5 is at `C:\Users\Asus\AppData\Local\Programs\Python\Python312\python.exe`, and container runtime uses digest-pinned `python:3.12-slim`.
 
 ## Phase Summary
 | Phase | Status | Gate | Notes |

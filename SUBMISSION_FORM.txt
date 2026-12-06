@@ -3,11 +3,11 @@ Yubi Engineering Campus Challenge - Submission Form Checklist
 
 1. Candidate Name & College Roll Number : Kunwar Manvendra Pratap Singh (Vellore Institute of Technology, Bhopal | 23BAI10979)
 2. Selected Problem Statement           : Problem 4 - AI Voice Agent Safety & Invariant Verification
-3. Public GitHub Repository URL         : https://github.com/Manvendrasingh2005/yubi-challenge-kunwar-manvendra-pratap-singh
-4. Frozen Commit SHA (40 hex chars)     : See refs/tags/submission-freeze (content commit 0735f4f500c3d3073c2d65e60a35e5c28f45b0ce)
+3. Public GitHub Repository URL         : https://github.com/Manvendrasingh2005/yubi-challenge-manvendra
+4. Frozen Commit SHA (40 hex chars)     : [TO FILL]
 
 Freeze & Pre-Submit Checklist:
-- SUBMISSION.md header Target Commit Hash set to 0735f4f500c3d3073c2d65e60a35e5c28f45b0ce (792/800 words, wordcount.py ok).
+- SUBMISSION.md header Target Commit Hash to be set after content commit.
 - Review 30 sampled records in `tests/golden/gold200.jsonl` manually to confirm label accuracy.
 - Read `AI_LOG.md` (P2, P3, P7, P8 real bugs) and rehearse architecture + trade-off explanations.
 - Run final `git tag -f submission-freeze` and `git push manvendra main --tags` BEFORE deadline; do not push after freeze.
